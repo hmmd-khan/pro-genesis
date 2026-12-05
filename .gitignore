@@ -1,5 +1,29 @@
-/app/config.local.php
+# Database credentials and environment files
+**/config.local.php
 .env
+.env.*
+!.env.example
+
+# Logs and test reports
 *.log
+backend-test-report.txt
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build files
+dist/
+build/
+
+# Archives
 *.zip
-/backend-test-report.txt
+
+# Private data and database backups
+private-data/
+backups/
+*.dump
+
+# Operating system files
+.DS_Store
+Thumbs.db
