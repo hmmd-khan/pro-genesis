@@ -1,0 +1,46 @@
+CREATE DATABASE IF NOT EXISTS progenesis_round2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE progenesis_round2;
+CREATE TABLE IF NOT EXISTS admins (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(100) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS teams (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ team_name VARCHAR(120) NOT NULL UNIQUE,
+ leader_name VARCHAR(120) NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS competition_settings (
+ id TINYINT UNSIGNED PRIMARY KEY,
+ duration_minutes SMALLINT UNSIGNED NULL,
+ started_at DATETIME(6) NULL,
+ deadline_at DATETIME(6) NULL,
+ results_published TINYINT(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+INSERT IGNORE INTO competition_settings (id) VALUES (1);
+CREATE TABLE IF NOT EXISTS submissions (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ team_id INT UNSIGNED NOT NULL,
+ drive_url VARCHAR(512) NOT NULL,
+ submitted_at DATETIME(6) NOT NULL,
+ FOREIGN KEY (team_id) REFERENCES teams(id),
+ INDEX (team_id,id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS scores (
+ team_id INT UNSIGNED PRIMARY KEY,
+ round1 DECIMAL(5,2) NULL,
+ round2 DECIMAL(5,2) NULL,
+ CHECK (round1 BETWEEN 0 AND 70),
+ CHECK (round2 BETWEEN 0 AND 30),
+ FOREIGN KEY (team_id) REFERENCES teams(id)
+) ENGINE=InnoDB;
+
+-- Persistent fixed-window login rate limits.
+CREATE TABLE IF NOT EXISTS login_limits (
+ scope VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ client_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ window_started DATETIME(6) NOT NULL,
+ attempts INT UNSIGNED NOT NULL,
+ PRIMARY KEY (scope,client_key),
+ INDEX (window_started)
+) ENGINE=InnoDB;
