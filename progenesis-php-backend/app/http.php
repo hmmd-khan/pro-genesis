@@ -22,7 +22,7 @@ function require_admin(PDO $pdo): int {
 }
 function public_settings(PDO $pdo): array {
     $s=settings($pdo);$now=now_db($pdo);
-    return ['phase'=>phase($s,$now),'server_time'=>iso($now),'start'=>iso($s['started_at']),'deadline'=>iso($s['deadline_at']),'duration_minutes'=>$s['duration_minutes']===null?null:(int)$s['duration_minutes'],'results_published'=>(bool)$s['results_published']];
+    return ['phase'=>phase($s,$now),'server_time'=>iso($now),'start'=>iso($s['started_at']),'deadline'=>iso($s['deadline_at']),'duration_minutes'=>$s['duration_minutes']===null?null:(int)$s['duration_minutes'],'results_published'=>(bool)$s['results_published'],'scoring'=>scoring_settings($s),'capabilities'=>capabilities()];
 }
 function run_api(string $role,callable $handler): never {
     ini_set('display_errors','0');

@@ -15,7 +15,11 @@ CREATE TABLE IF NOT EXISTS competition_settings (
  duration_minutes SMALLINT UNSIGNED NULL,
  started_at DATETIME(6) NULL,
  deadline_at DATETIME(6) NULL,
- results_published TINYINT(1) NOT NULL DEFAULT 0
+ results_published TINYINT(1) NOT NULL DEFAULT 0,
+ include_previous TINYINT(1) NOT NULL DEFAULT 0,
+ onsite_max DECIMAL(8,2) NOT NULL DEFAULT 30.00,
+ previous_max DECIMAL(8,2) NULL DEFAULT NULL,
+ CONSTRAINT pg_scoring_valid CHECK (include_previous IN (0,1) AND onsite_max > 0 AND ((include_previous=0 AND previous_max IS NULL) OR (include_previous=1 AND previous_max IS NOT NULL AND previous_max>0)))
 ) ENGINE=InnoDB;
 INSERT IGNORE INTO competition_settings (id) VALUES (1);
 CREATE TABLE IF NOT EXISTS submissions (
@@ -23,15 +27,17 @@ CREATE TABLE IF NOT EXISTS submissions (
  team_id INT UNSIGNED NOT NULL,
  drive_url VARCHAR(512) NOT NULL,
  submitted_at DATETIME(6) NOT NULL,
+ declaration TINYINT(1) NULL DEFAULT NULL,
+ CONSTRAINT pg_declaration_valid CHECK (declaration IS NULL OR declaration=1),
  FOREIGN KEY (team_id) REFERENCES teams(id),
  INDEX (team_id,id)
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS scores (
  team_id INT UNSIGNED PRIMARY KEY,
- round1 DECIMAL(5,2) NULL,
- round2 DECIMAL(5,2) NULL,
- CHECK (round1 BETWEEN 0 AND 70),
- CHECK (round2 BETWEEN 0 AND 30),
+ round1 DECIMAL(8,2) NULL,
+ round2 DECIMAL(8,2) NULL,
+ CONSTRAINT pg_round1_nonnegative CHECK (round1 >= 0),
+ CONSTRAINT pg_round2_nonnegative CHECK (round2 >= 0),
  FOREIGN KEY (team_id) REFERENCES teams(id)
 ) ENGINE=InnoDB;
 

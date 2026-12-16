@@ -1,29 +1,33 @@
-# Database credentials and environment files
-**/config.local.php
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# Logs and test reports
+# Private PHP configuration
+**/app/config.local.php
+**/app/config.production.php
+
+# Testing reports
+qa-reports/
+
+# Database backups
+backups/
+dumps/
+*.sql.gz
+*.sql.bak
+
+# Logs and temporary files
 *.log
-backend-test-report.txt
+*.tmp
+*.bak
+*.zip
 
 # Dependencies
 node_modules/
 vendor/
 
-# Build files
-dist/
-build/
-
-# Archives
-*.zip
-
-# Private data and database backups
-private-data/
-backups/
-*.dump
-
-# Operating system files
+# IDE and operating system files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
