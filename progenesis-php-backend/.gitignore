@@ -1,3 +1,36 @@
 /app/config.local.php
 *.log
 .env
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private PHP configuration
+**/app/config.local.php
+**/app/config.production.php
+
+# Testing reports
+qa-reports/
+
+# Database backups
+backups/
+dumps/
+*.sql.gz
+*.sql.bak
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Dependencies
+node_modules/
+vendor/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
